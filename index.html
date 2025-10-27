@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="row d-flex justify-content-evenly p-5">
+        <div class="col p-5">
+            <img src="https://img.pikbest.com/element_our/20230328/bg/7261691d529e5.png!w700wp" width="400px" alt="">
+        </div>
+        <div class="col p-3 ">
+            <div class="p-5 shadow rounded-4">
+                <h3 class="text-center text-bold">Add Employee Details</h3>
+            <form id="form">
+                <input id="employeeId" class="form-control mb-2" placeholder="employee Id" type="text">
+            <input id="employeeName" class="form-control mb-2" placeholder="employee Name" type="text">
+            <input id="employeeAddress" class="form-control mb-2" placeholder="employee address" type="text">
+            <input id="employeeDesignation" class="form-control mb-2" placeholder="employee Designation" type="text">
+            <input id="employeeExperience" class="form-control mb-2" placeholder="employee Experience" type="text">
+            <input id="employeeSalary" class="form-control mb-2" placeholder="employee Salary" type="text">
+            </form>
+            <div class="text-center">
+                <button onclick="addEmployee()" class="btn btn-primary mt-3 rounded w-75">Add employee</button>
+            </div>
+            </div>
+
+        </div>
+        <div class="col  rounded-4 d-flex  flex-column align-items-center mt-3">
+            <div class=" shadow rounded-4 p-5">
+                <input type="search" name="search"  id="emp" class="form-control w-100" placeholder="search...">
+                <button onclick="search()" class="btn btn-primary mt-3 rounded w-100">Search</button>
+            </div>
+
+            <div id="result" class="p-5" >
+                
+            </div>
+            
+        </div>
+    </div>
+
+    <script>
+        function addEmployee(){
+
+            const employee={
+                id:employeeId.value,
+                name:employeeName.value,
+                address:employeeAddress.value,
+                designation:employeeDesignation.value,
+                experience:employeeExperience.value,
+                salary:employeeSalary.value
+            };
+           if(!employee.id||!employee.name||!employee.address||!employee.designation||!employee.experience||!employee.salary){
+            alert("please fill the form")
+            return;
+           }
+
+           if(localStorage.getItem(employee.id)){
+                alert("Employee already exist")
+           }else{
+            localStorage.setItem(employee.id,JSON.stringify(employee));
+            alert("Employee added successfully!" )
+            document.getElementById("form").reset();
+           }
+        }
+        function search(){
+            let empId=document.getElementById("emp").value // input box value
+            let employee=JSON.parse(localStorage.getItem(empId))// employee details
+
+            if(employee){
+                document.getElementById("result").innerHTML=`
+                <div class="shadow p-3 rounded ">
+                    <h4 class="p-1 text-center">Employee details</h4>
+                    <p>ID : ${employee.id}</p>
+                    <p>NAME : ${employee.name}</p>
+                    <p>ADDRESS : ${employee.address}</p>
+                    <p>DESIGNATION : ${employee.designation}</p>
+                    <p><EXPERIENCE : ${employee.experience}</p>
+                    <p>SALARY : ${employee.salary}</p>
+                </div>
+                `
+            }else{
+                document.getElementById("result").innerHTML=`
+                <p>This user does not exist </p>
+                `
+            }
+        }
+
+    </script>
+</body>
+</html>
+
